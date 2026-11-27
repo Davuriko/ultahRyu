@@ -1,0 +1,122 @@
+/* Animations & Keyframes */
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes wobbleNailong {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.03, 0.97) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.97, 1.03) rotate(2deg);
+  }
+  75% {
+    transform: scale(1.02, 0.98) rotate(-1deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 213, 79, 0.4), 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 107, 139, 0.5), 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) translate(-50%, 0) skewX(0deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 8px #FFA726);
+  }
+  25% {
+    transform: scale(1.08, 0.92) translate(-50%, 0) skewX(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #FF7043);
+  }
+  50% {
+    transform: scale(0.95, 1.05) translate(-50%, -1px) skewX(-2deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 6px #FFA726);
+  }
+  75% {
+    transform: scale(1.04, 0.96) translate(-50%, 0) skewX(1deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #FFB74D);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc((var(--random-x, 0) - 0.5) * 80px), -120px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.floating-elem {
+  animation: floatGentle 3.5s ease-in-out infinite;
+}
+
+.wobble-elem {
+  animation: wobbleNailong 2.5s ease-in-out infinite;
+}
+
+.pulse-anim {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.squish-anim {
+  animation: wobbleNailong 0.35s ease-out;
+}
+
+.floating-heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUpFade 1.6s ease-out forwards;
+  will-change: transform, opacity;
+}

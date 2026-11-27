@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bodyGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="85%" stop-color="#F5B800"/>
+      <stop offset="100%" stop-color="#E5A600"/>
+    </radialGradient>
+    <radialGradient id="bellyGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF8DC"/>
+      <stop offset="100%" stop-color="#FFEAA7"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="208" rx="60" ry="8" fill="rgba(0,0,0,0.1)"/>
+  <!-- Chubby Body -->
+  <path d="M 60 70 C 40 100 45 175 75 190 C 100 195 130 192 145 175 C 165 150 160 95 140 70 C 125 48 75 48 60 70 Z" fill="url(#bodyGrad)"/>
+  <!-- Belly -->
+  <path d="M 75 105 C 60 130 65 168 85 178 C 105 186 130 182 135 165 C 142 140 135 110 120 105 C 105 100 85 98 75 105 Z" fill="url(#bellyGrad)"/>
+
+  <!-- Sad Eyebrows -->
+  <path d="M 72 73 Q 80 77 88 74" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 112 74 Q 120 77 128 73" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Teary Eyes -->
+  <ellipse cx="78" cy="85" rx="6.5" ry="7.5" fill="#2D3436"/>
+  <circle cx="76" cy="82" r="2.8" fill="#FFFFFF"/>
+  <ellipse cx="122" cy="85" rx="6.5" ry="7.5" fill="#2D3436"/>
+  <circle cx="120" cy="82" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Big Tear Drop -->
+  <path d="M 130 92 C 128 92 125 96 128 102 C 131 106 135 104 135 100 C 135 96 132 92 130 92 Z" fill="#74B9FF"/>
+  <path d="M 66 94 C 64 94 62 97 64 102 C 67 105 70 104 70 100 C 70 97 68 94 66 94 Z" fill="#74B9FF"/>
+
+  <!-- Quivering Mouth -->
+  <path d="M 92 102 Q 96 99 100 102 Q 104 99 108 102" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Holding Hands together comfortingly -->
+  <circle cx="95" cy="140" r="10" fill="#E5A600"/>
+  <circle cx="105" cy="140" r="10" fill="#E5A600"/>
+</svg>

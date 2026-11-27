@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FFD54F" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Selamat Ulang Tahun, Rahayu Nidatul Ullum Dinillah! 🎂💛</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <!-- Canvas Partikel Confetti & Hati -->
+    <canvas id="confettiCanvas"></canvas>
+    <div id="floatingHeartsContainer"></div>
+
+    <!-- Tombol Musik Melayang -->
+    <div
+      class="floating-music-btn"
+      id="musicToggleBtn"
+      title="Putar / Jeda Musik"
+    >
+      <div class="music-disc">🎵</div>
+      <span class="music-label" id="musicStatusText">Musik: Mati 🔇</span>
+    </div>
+
+    <!-- ================= WELCOME SURPRISE GATE ================= -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+      <div class="welcome-card bounce-in">
+        <img
+          src="assets/nailong/nailong-cake.svg"
+          alt="Nailong Cake"
+          class="welcome-nailong-img wobble-elem"
+        />
+        <h1 class="welcome-title">
+          Psst! Ada Paket Spesial Buat
+          <span class="welcome-name">Rahayu Nidatul Ullum Dinillah 💛</span>
+        </h1>
+        <p class="welcome-desc">
+          Nailong bawain kejutan penuh cinta dan kenangan terindah dari aku buat
+          kamu... kamu siap membukanya?
+        </p>
+        <button class="cute-btn" id="startExperienceBtn">
+          <span>Buka Kejutan Ulang Tahun! 🎁✨</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <header class="hero-section">
+      <div class="hero-badge pulse-anim">
+        <span>🎂 28 November 2026 • Happy Birthday!</span>
+      </div>
+
+      <div class="hero-nailong-wrapper floating-elem">
+        <img
+          src="assets/nailong/nailong-happy.svg"
+          alt="Nailong Happy"
+          class="hero-nailong-img"
+        />
+      </div>
+
+      <h1 class="hero-title">
+        Selamat Ulang Tahun,<br />
+        <span style="color: #ff6b8b">Rahayu Nidatul Ullum Dinillah</span> 💛
+      </h1>
+      <p class="hero-subtitle">
+        Bidadari tercantik, penyemangat hari-hariku, dan rumah ternyaman tempat
+        hatiku berpulang.
+      </p>
+    </header>
+
+    <!-- ================= LOVE COUNTER (SEJAK 07 JUNI 2025) ================= -->
+    <section class="love-counter-container">
+      <div class="counter-header">
+        <span>💞 KISAH CINTA KITA</span>
+      </div>
+      <div class="counter-date-since">
+        Bersama mengukir cerita sejak <strong>07 Juni 2025</strong> hingga detik
+        ini:
+      </div>
+
+      <div class="counter-grid">
+        <div class="counter-box">
+          <span class="counter-num" id="countDays">0</span>
+          <span class="counter-label">Hari</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="countHours">00</span>
+          <span class="counter-label">Jam</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="countMinutes">00</span>
+          <span class="counter-label">Menit</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="countSeconds">00</span>
+          <span class="counter-label">Detik</span>
+        </div>
+      </div>
+
+      <p class="counter-summary" id="totalHoursSummary">
+        Setiap detiknya berharga bersama kamu ✨
+      </p>
+    </section>
+
+    <!-- ================= INTERACTIVE BIRTHDAY CAKE ================= -->
+    <section class="cake-section">
+      <span class="section-tag">TIUP LILIN & MAKE A WISH</span>
+      <h2 class="section-heading">Kue Ulang Tahun Spesial Buat Ryu 🎂</h2>
+      <p class="section-subheading">
+        Sentuh lilin di bawah atau tekan tombol untuk meniup lilinnya yaa!
+      </p>
+
+      <div class="cake-stage" id="interactiveCake">
+        <div class="candles-group">
+          <div class="candle-stick">
+            <div class="candle-flame"></div>
+          </div>
+          <div class="candle-stick">
+            <div class="candle-flame"></div>
+          </div>
+          <div class="candle-stick">
+            <div class="candle-flame"></div>
+          </div>
+        </div>
+
+        <div class="cake-body">
+          <div class="cake-tier-top">
+            <div class="cake-frosting"></div>
+          </div>
+          <div class="cake-tier-bottom">
+            <div class="cake-frosting"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <button class="cute-btn" id="blowCandleBtn">
+        <span>Tiup Lilin Sekarang! 🎂💨</span>
+      </button>
+
+      <div id="cakeWishMessage"></div>
+    </section>
+
+    <!-- ================= TRACKBACK KENANGAN (TIMELINE) ================= -->
+    <section class="timeline-section">
+      <div style="text-align: center; margin-bottom: 8px">
+        <span class="section-tag">TRACKBACK KENANGAN</span>
+        <h2 class="section-heading">Jejak Langkah Kita Berdua 👣💛</h2>
+        <p class="section-subheading">
+          Setiap tawa, air mata, dan perjuangan yang membuat kita semakin erat.
+        </p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Item 1: Awal Cerita -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <img
+              src="assets/nailong/nailong-love.svg"
+              alt="Awal Cerita"
+              class="timeline-icon-nailong wobble-elem"
+            />
+            <div class="timeline-date">07 Juni 2025</div>
+            <h3 class="timeline-title">Awal Mula Takdir Kita 🌸</h3>
+            <p class="timeline-text">
+              Hari di mana dua hati memutuskan untuk saling memilih. Bukan
+              kebetulan, tapi takdir terindah yang Allah gariskan saat kamu
+              resmi menjadi bidadariku.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: Bahagia -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <img
+              src="assets/nailong/nailong-happy.svg"
+              alt="Momen Bahagia"
+              class="timeline-icon-nailong floating-elem"
+            />
+            <div class="timeline-date">Ribuan Tawa Bersama</div>
+            <h3 class="timeline-title">Momen Bahagia & Hal-Hal Lucu 🍦</h3>
+            <p class="timeline-text">
+              Dari kulineran bareng, obrolan receh sampai larut malam, hingga
+              becandaan ala Nailong yang selalu bikin kita ketawa lepas tanpa
+              beban. Senyummu selalu jadi pemandangan favoritku.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3: Sedih & Ujian -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <img
+              src="assets/nailong/nailong-cry.svg"
+              alt="Saat Ujian Datang"
+              class="timeline-icon-nailong"
+            />
+            <div class="timeline-date">Ujian & Air Mata</div>
+            <h3 class="timeline-title">Melewati Badai Bersama 🌧️</h3>
+            <p class="timeline-text">
+              Tidak semua hari berhias pelangi. Kita pernah berbeda pendapat,
+              lelah, dan bersedih. Tapi yang membuat kita bertahan adalah janji
+              untuk tidak pernah saling melepaskan genggaman tangan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4: Perjuangan -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <img
+              src="assets/nailong/nailong-hug.svg"
+              alt="Perjuangan"
+              class="timeline-icon-nailong wobble-elem"
+            />
+            <div class="timeline-date">Perjuangan Masa Depan</div>
+            <h3 class="timeline-title">Saling Mendukung Impian 🚀</h3>
+            <p class="timeline-text">
+              Kamu selalu jadi pendengar setiaku, dan aku selalu jadi pendukung
+              nomor satumu. Kita sama-sama berjuang menempa diri agar kelak bisa
+              berdiri berdampingan di masa depan yang kita impikan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5: Hari Ini -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div
+            class="timeline-card"
+            style="border: 2px solid #ffd54f; background: #fffdf0"
+          >
+            <img
+              src="assets/nailong/nailong-cake.svg"
+              alt="Hari Ini"
+              class="timeline-icon-nailong floating-elem"
+            />
+            <div class="timeline-date">28 November 2026</div>
+            <h3 class="timeline-title">
+              Hari Spesial kamu, Ulang Tahun kamu! 🎂🎉
+            </h3>
+            <p class="timeline-text">
+              Selamat bertambah usia, Rahayu sayang. Semoga kamu tumbuh menjadi
+              wanita yang semakin hebat, selalu dilindungi Allah SWT, dan semoga
+              aku selalu dipercaya menjadi orang yang bisa mendampingi kamu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERI FOTO & VIDEO KENANGAN ================= -->
+    <section class="gallery-section">
+      <div style="text-align: center; margin-bottom: 8px">
+        <span class="section-tag">GALERI KENANGAN KITA</span>
+        <h2 class="section-heading">Album Momen Berharga 📸✨</h2>
+        <p class="section-subheading">
+          Kumpulan potret senyuman dan cerita kita yang tak tergantikan.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="photos">📷 Foto</button>
+        <button class="filter-btn" data-filter="videos">🎬 Video</button>
+      </div>
+
+      <!-- Grid Tempat Foto & Video Otomatis Muncul -->
+      <div class="gallery-grid" id="mediaGalleryGrid">
+        <!-- Diisi otomatis oleh js/gallery-loader.js -->
+      </div>
+
+
+    </section>
+
+    <!-- ================= SURAT CINTA INTERAKTIF ================= -->
+    <section class="letter-section">
+      <span class="section-tag">DARI LUBUK HATI TERDALAM</span>
+      <h2 class="section-heading">Surat Cinta Khusus Buat Rahayu 💌</h2>
+      <p class="section-subheading">
+        Ketuk amplop di bawah untuk membaca pesan rahasia dari aku.
+      </p>
+
+      <div class="envelope-wrapper pulse-anim" id="loveLetterEnvelope">
+        <div class="envelope-icon wobble-elem">💌</div>
+        <h3 class="envelope-title">Untuk: Rahayu Nidatul Ullum Dinillah</h3>
+        <p class="envelope-sub">
+          ✨ Ketuk di sini untuk membuka surat cinta ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- MODAL SURAT CINTA FULLSCREEN -->
+    <div class="modal-overlay" id="letterModal">
+      <div class="letter-paper bounce-in">
+        <button class="close-modal-btn" id="closeLetterBtn" aria-label="Tutup">
+          ✕
+        </button>
+        <h2 class="letter-heading">Selamat Ulang Tahun, Bidadariku 💛</h2>
+        <div class="letter-content">
+          <p><strong>Hai Rahayu Nidatul Ullum Dinillah tersayang,</strong></p>
+          <p>
+            Selamat ulang tahun ya, sayangku! Di tanggal 28 November 2026 ini,
+            duniaku merayakan hari lahirnya sosok yang paling berharga di
+            hidupku. Sosok yang selalu menghangatkan hari-hariku dengan tawa
+            renyah, senyuman manis, dan ketulusan hatimu yang luar biasa.
+          </p>
+          <p>
+            Melihat ke belakang sejak <strong>07 Juni 2025</strong>, rasanya
+            waktu berjalan begitu cepat namun penuh dengan warna. Kita sudah
+            melewati banyak sekali hal bersama: hari-hari penuh canda tawa di
+            mana kita merasa dunia ini milik berdua, sampai hari-hari yang berat
+            di mana air mata dan rasa lelah sempat datang.
+          </p>
+          <p>
+            Terima kasih ya, Ryu... Terima kasih karena kamu tidak pernah
+            menyerah pada hubungan ini. Terima kasih sudah selalu percaya
+            padaku, memaafkan segala kekuranganku, dan selalu jadi rumah
+            ternyaman tempatku bercerita tentang apapun di dunia ini.
+          </p>
+          <p>
+            Di usiamu yang baru ini, doaku selalu menyertaimu di setiap sujudku:
+            Semoga kamu selalu diberikan kesehatan, kebahagiaan yang melimpah
+            ruah, dimudahkan segala cita-cita dan urusanmu, serta selalu berada
+            dalam lindungan kasih sayang Allah SWT.
+          </p>
+          <p>
+            Ingat yaa, apapun yang terjadi di masa depan, kamu tidak akan pernah
+            sendirian lagi. Ada aku yang akan selalu siap berdiri di depanmu
+            untuk melindungimu, di sampingmu untuk menemanimu, dan di belakangmu
+            untuk selalu mendukung setiap langkahmu.
+          </p>
+          <p class="letter-signature">
+            Dengan segenap cinta tulusku,<br />
+            <strong>Daffa 💛</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= KOTAK HARAPAN & KUPON HADIAH ================= -->
+    <section class="coupons-section">
+      <div style="text-align: center; margin-bottom: 8px">
+        <span class="section-tag">KOTAK KEJUTAN</span>
+        <h2 class="section-heading">Kupon Spesial & Doa Buat Ryu 🎁</h2>
+        <p class="section-subheading">
+          Ketuk kartu di bawah untuk membalik dan melihat isinya!
+        </p>
+      </div>
+
+      <div class="coupons-grid">
+        <!-- Kupon 1 -->
+        <div class="coupon-card">
+          <div class="coupon-inner">
+            <div class="coupon-front">
+              <div class="coupon-front-icon">🤲✨</div>
+              <div class="coupon-front-title">Doa Terbaik</div>
+              <div class="coupon-tap-hint">Ketuk untuk buka!</div>
+            </div>
+            <div class="coupon-back">
+              <div class="coupon-back-title">Kesehatan & Berkah</div>
+              <p class="coupon-back-desc">
+                Semoga sayangku selalu diberi kesehatan, kelancaran,
+                keselamatan, kemudahan, kesabaran dan rejeki yang melimpah dunia
+                akhirat.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kupon 2 -->
+        <div class="coupon-card">
+          <div class="coupon-inner">
+            <div class="coupon-front">
+              <div class="coupon-front-icon">🍔🧋</div>
+              <div class="coupon-front-title">Kupon Jajan Bebas</div>
+              <div class="coupon-tap-hint">Ketuk untuk buka!</div>
+            </div>
+            <div class="coupon-back">
+              <div class="coupon-back-title">Bebas Pilih Menu!</div>
+              <p class="coupon-back-desc">
+                Berlaku kapanpun! Sayang bebas minta jajan makanan atau minuman
+                favorit, Aku yang traktir!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kupon 3 -->
+        <div class="coupon-card">
+          <div class="coupon-inner">
+            <div class="coupon-front">
+              <div class="coupon-front-icon">🤗💖</div>
+              <div class="coupon-front-title">Kupon Peluk & Manja</div>
+              <div class="coupon-tap-hint">Ketuk untuk buka!</div>
+            </div>
+            <div class="coupon-back">
+              <div class="coupon-back-title">Pelukan Tanpa Batas</div>
+              <p class="coupon-back-desc">
+                Kalau Cantik lagi capek, pusing, atau sedih, kupon ini langsung
+                bikin Aku dengerin dan peluk hangat!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kupon 4 -->
+        <div class="coupon-card">
+          <div class="coupon-inner">
+            <div class="coupon-front">
+              <div class="coupon-front-icon">👑🥺</div>
+              <div class="coupon-front-title">Kupon Bebas Ngambek</div>
+              <div class="coupon-tap-hint">Ketuk untuk buka!</div>
+            </div>
+            <div class="coupon-back">
+              <div class="coupon-back-title">Daffa Wajib Ngalah!</div>
+              <p class="coupon-back-desc">
+                Kalau lagi salah paham, tunjukin kupon ini dan aku wajib bujuk
+                sampai senyum manis sayangku kembali!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NAILONG TAP GAME ================= -->
+    <section class="game-section">
+      <div class="game-box">
+        <span class="section-tag">MINI GAME GEMOY</span>
+        <h2 class="section-heading">Kirim Peluk untuk Rahayu 🤗</h2>
+        <p class="section-subheading">
+          Ketuk perut buncit Nailong untuk mengirimkan pelukan bertubi-tubi!
+        </p>
+
+        <div class="tap-target-wrapper" id="tapNailongTarget">
+          <img
+            src="assets/nailong/nailong-love.svg"
+            alt="Nailong Gemoy"
+            class="tap-target-img"
+          />
+        </div>
+
+        <div class="hug-count-badge" id="hugCountBadge">0 Pelukan</div>
+        <div class="nailong-quote" id="nailongReactionQuote">
+          Ayo sentuh perut Nailong! 💛
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer-section">
+      <p class="footer-love">
+        Dibuat dengan sepenuh cinta untuk Rahayu Nidatul Ullum Dinillah 💛
+      </p>
+      <p class="footer-date">07 Juni 2025 • Selamanya & Selalu</p>
+    </footer>
+
+    <!-- ================= LIGHTBOX MODAL ================= -->
+    <div class="media-lightbox" id="mediaLightbox">
+      <button class="close-lightbox-btn" id="closeLightbox">✕</button>
+      <div class="lightbox-content-box" id="lightboxMediaContainer"></div>
+      <p class="lightbox-caption-text" id="lightboxCaption"></p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/media-config.js"></script>
+    <script src="js/audio-synthesizer.js"></script>
+    <script src="js/confetti.js"></script>
+    <script src="js/love-counter.js"></script>
+    <script src="js/gallery-loader.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Dependencies & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+
+# Node (jika suatu saat digunakan)
+node_modules/
+npm-debug.log
+
+video_backup_large/

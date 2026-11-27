@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bodyGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="85%" stop-color="#F5B800"/>
+      <stop offset="100%" stop-color="#E5A600"/>
+    </radialGradient>
+    <radialGradient id="bellyGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF8DC"/>
+      <stop offset="100%" stop-color="#FFEAA7"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="208" rx="60" ry="8" fill="rgba(0,0,0,0.1)"/>
+  <!-- Open Arms for Big Hug -->
+  <path d="M 55 105 C 35 110 20 125 15 140 C 22 145 35 135 55 125" stroke="#E5A600" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M 145 105 C 165 110 180 125 185 140 C 178 145 165 135 145 125" stroke="#E5A600" stroke-width="12" stroke-linecap="round" fill="none"/>
+
+  <!-- Chubby Body -->
+  <path d="M 60 70 C 40 100 45 175 75 190 C 100 195 130 192 145 175 C 165 150 160 95 140 70 C 125 48 75 48 60 70 Z" fill="url(#bodyGrad)"/>
+
+  <!-- Belly -->
+  <path d="M 75 105 C 60 130 65 168 85 178 C 105 186 130 182 135 165 C 142 140 135 110 120 105 C 105 100 85 98 75 105 Z" fill="url(#bellyGrad)"/>
+
+  <!-- Blush -->
+  <ellipse cx="66" cy="98" rx="10" ry="7" fill="#FF7675" opacity="0.65"/>
+  <ellipse cx="134" cy="98" rx="10" ry="7" fill="#FF7675" opacity="0.65"/>
+
+  <!-- Pleading cute eyes -->
+  <ellipse cx="78" cy="85" rx="7.5" ry="9" fill="#2D3436"/>
+  <circle cx="76" cy="81" r="3.5" fill="#FFFFFF"/>
+  <circle cx="81" cy="88" r="1.8" fill="#FFFFFF"/>
+
+  <ellipse cx="122" cy="85" rx="7.5" ry="9" fill="#2D3436"/>
+  <circle cx="120" cy="81" r="3.5" fill="#FFFFFF"/>
+  <circle cx="125" cy="88" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Cute Open Smile asking for hug -->
+  <path d="M 91 97 Q 100 110 109 97" stroke="#2D3436" stroke-width="3" stroke-linecap="round" fill="#E15F41"/>
+
+  <!-- Floating Text / Hearts -->
+  <text x="100" y="35" text-anchor="middle" font-family="'Comic Sans MS', sans-serif" font-weight="bold" font-size="14" fill="#FF6B8B">HUG ME PLS! 🤗</text>
+</svg>
